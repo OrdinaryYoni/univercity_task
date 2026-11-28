@@ -11,22 +11,22 @@ long long getDistance(int x1, int y1, int x2, int y2);
 int main() {
 	int x[3], y[3];
 	for (int i = 0;i < 3;i++) {
-		printf("»ï°¢ÇüÀÇ %d¹øÂ° Á¡ ÀÔ·Â\n", i + 1);
+		printf("ì‚¼ê°í˜•ì˜ %dë²ˆì§¸ ì  ì…ë ¥\n", i + 1);
 		printf("x:");
 		scanf("%d", &x[i]);
 		printf("y:");
 		scanf("%d", &y[i]);
 	}
 	if (isTriangle(x, y) == 0) {
-		printf("»ï°¢ÇüÀÌ ¾Æ´Õ´Ï´Ù!");
+		printf("ì‚¼ê°í˜•ì´ ì•„ë‹™ë‹ˆë‹¤!");
 		exit(1);
 	}
 	double r = getTriangleInfo(x, y);
-	printf("µÑ·¹ : %.2f", r);
+	printf("ë‘˜ë ˆ : %.2f", r);
 }
 
 int isTriangle(int x[3], int y[3]) {
-	//º¤ÅÍÀÇ ¿ÜÀû ÀÌ¿ë º¤ÅÍ AB * º¤ÅÍ AC
+	//ë²¡í„°ì˜ ì™¸ì  ì´ìš© ë²¡í„° AB * ë²¡í„° AC
 	long long ab[2] = { x[1] - x[0],y[1] - y[0] };
 	long long ac[2] = { x[2] - x[0],y[2] - y[0] };
 	if (ab[0] * ac[1] - ab[1] * ac[0] == 0) {
@@ -44,13 +44,13 @@ double getTriangleInfo(int x[3], int y[3]) {
 	if (ab2 <= ca2) { temp = ab2; ab2 = ca2; ca2 = temp; }
 
 	if (ab2 == bc2 + ca2) {
-		printf("Á÷°¢»ï°¢ÇüÀÔ´Ï´Ù!\n");
+		printf("ì§ê°ì‚¼ê°í˜•ì…ë‹ˆë‹¤!\n");
 	}
 	else if (ab2 > bc2 + ca2) {
-		printf("µĞ°¢»ï°¢ÇüÀÔ´Ï´Ù!\n");
+		printf("ë‘”ê°ì‚¼ê°í˜•ì…ë‹ˆë‹¤!\n");
 	}
 	else {
-		printf("¿¹°¢»ï°¢ÇüÀÔ´Ï´Ù!\n");
+		printf("ì˜ˆê°ì‚¼ê°í˜•ì…ë‹ˆë‹¤!\n");
 	}
 	double r = sqrt(getDistance(x[0], y[0], x[1], y[1]))
 		+ sqrt(getDistance(x[1], y[1], x[2], y[2]))
