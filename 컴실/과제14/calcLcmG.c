@@ -9,21 +9,21 @@ bool checkData(int a, int b);
 
 int main() {
 	int a, b;
-	printf("µÎ ¼ö¸¦ ÀÔ·Â(°ø¹éÀ¸·Î ±¸ºĞ): ");
+	printf("ë‘ ìˆ˜ë¥¼ ì…ë ¥(ê³µë°±ìœ¼ë¡œ êµ¬ë¶„): ");
 	scanf("%d %d", &a, &b);
 	if (checkData(a, b)) {
 		exit(1);
 	}
 	int g = gcd(a, b);
-	printf("ÃÖ´ë°ø¾à¼ö: %d\n", g);
-	printf("ÃÖ¼Ò°ø¹è¼ö: %d", lcm(g, a, b));
+	printf("ìµœëŒ€ê³µì•½ìˆ˜: %d\n", g);
+	printf("ìµœì†Œê³µë°°ìˆ˜: %d", lcm(g, a, b));
 
 	return 0;
 }
 
 bool checkData(int a, int b) {
 	if (a <= 0 || b <= 0) {
-		printf("¾ç¼ö·Î ÀÔ·ÂÇØÁÖ¼¼¿ä.");
+		printf("ì–‘ìˆ˜ë¡œ ì…ë ¥í•´ì£¼ì„¸ìš”.");
 		return true;
 	}
 	return false;
